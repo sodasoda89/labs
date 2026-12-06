@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Результат обработки — лабораторная работа №1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <p class="kicker">Разработка веб-сервисов · лабораторная работа №1</p>
+      <h1>Результат обработки</h1>
+      <p class="subtitle">
+        Изображение обработано сдвигом по вложенным прямоугольным контурам.
+      </p>
+    </div>
+    <span class="badge">Вариант 20</span>
+  </header>
+
+  <div class="meta">
+    <span class="chip">Файл: {{ original_name }}</span>
+    <span class="chip">Размер: {{ width }} × {{ height }} px</span>
+    <span class="chip">Сдвиг: {{ shift }} px</span>
+    <span class="chip">Контуров: {{ rings }}</span>
+    <span class="chip">Сдвиг внутреннего контура: {{ inner_shift }} px</span>
+  </div>
+
+  <div class="images">
+    <article class="image-card">
+      <div class="head">
+        <h3>Исходное изображение</h3>
+        <span class="small">до обработки</span>
+      </div>
+      <div class="image-wrap">
+        <img src="{{ original_url }}" alt="Исходное изображение">
+      </div>
+    </article>
+
+    <article class="image-card">
+      <div class="head">
+        <h3>Результат</h3>
+        <span class="small">после обработки</span>
+      </div>
+      <div class="image-wrap">
+        <img src="{{ processed_url }}" alt="Обработанное изображение">
+      </div>
+    </article>
+  </div>
+
+  <article class="image-card histogram-card">
+    <div class="head">
+      <h3>Распределение цветов исходного изображения</h3>
+      <span class="small">каналы R, G, B · яркость 0–255</span>
+    </div>
+    <div class="image-wrap">
+      <img src="{{ histogram_url }}" alt="График распределения цветов">
+    </div>
+  </article>
+
+  <div class="actions">
+    <a class="button" href="{{ url_for('index') }}">Обработать другое изображение</a>
+    {% if source == 'demo' %}
+      <a class="button secondary" href="{{ url_for('index') }}">На главную</a>
+    {% endif %}
+  </div>
+
+  <footer>Лабораторная работа №1 · Flask · вариант 20</footer>
+</div>
+</body>
+</html>
