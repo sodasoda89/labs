@@ -54,12 +54,13 @@ python app.py
 python -m unittest discover -s tests -v
 ```
 
-## Деплой на Render
+## Деплой на PaaS
 
-1. Загрузить проект в GitHub.
-2. Создать Web Service, выбрать Python.
-3. Build Command: `pip install -r requirements.txt`.
-4. Start Command: `gunicorn app:app`.
-5. Переменная окружения: `SECRET_KEY` (любая случайная строка).
+Для Timeweb Cloud App Platform:
 
-`Procfile` уже содержит команду запуска для PaaS.
+- Путь до директории проекта: `/lab1`
+- Команда сборки: `pip3 install --upgrade -r requirements.txt`
+- Команда запуска: `gunicorn main:app --timeout 60 --bind 0.0.0.0:80`
+- Переменная окружения: `SECRET_KEY` (любая случайная строка)
+
+Для Render: `Procfile` содержит команду `gunicorn app:app`, рядом лежит `render.yaml`.
