@@ -56,8 +56,13 @@ curl -X DELETE http://127.0.0.1:5001/api/lotteries/1
 python -m unittest discover -s tests -v
 ```
 
-## Деплой на Render
+## Деплой на PaaS
 
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `gunicorn app:app`
+Для Timeweb Cloud App Platform:
+
+- Путь до директории проекта: `/lab2`
+- Команда сборки: `pip3 install --upgrade -r requirements.txt`
+- Команда запуска: `gunicorn main:app --timeout 60 --bind 0.0.0.0:80`
 - Переменные окружения не требуются.
+
+Для Render: `Procfile` содержит команду `gunicorn app:app`, рядом лежит `render.yaml`.
