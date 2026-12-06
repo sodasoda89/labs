@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа №1 — вариант 20</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <p class="kicker">Разработка веб-сервисов · лабораторная работа №1</p>
+      <h1>Сдвиг изображения по прямоугольным контурам</h1>
+      <p class="subtitle">
+        Загрузите изображение и задайте сдвиг в пикселях. Приложение последовательно
+        сдвигает пиксели каждой вложенной прямоугольной рамки вдоль её периметра.
+      </p>
+    </div>
+    <span class="badge">Вариант 20</span>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Загрузить изображение</h2>
+      <p class="hint">Поддерживаются PNG, JPG, JPEG, BMP, GIF и WEBP. Максимальный размер — 16 МБ.</p>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data">
+        <div class="field">
+          <label class="label" for="image">Исходное изображение</label>
+          <div class="file-box">
+            <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/bmp,image/gif,image/webp" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="shift">Сдвиг вдоль контура, пикселей</label>
+          <input id="shift" name="shift" type="number" min="0" max="5000" step="1"
+                 value="{{ shift|default('35') }}" required>
+          <div class="range-note">
+            <span>0 — без изменений</span>
+            <span>до 5000</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="captcha">Проверка, что вы не робот</label>
+          <div class="captcha-row">
+            <span class="captcha-question">{{ captcha_question }}</span>
+            <input id="captcha" name="captcha" type="text" inputmode="numeric" autocomplete="off"
+                   placeholder="Ответ" required>
+          </div>
+          <div class="range-note">
+            <span>Введите число</span>
+            <span>защита от автоматических запросов</span>
+          </div>
+        </div>
+
+        <button class="button" type="submit">Обработать изображение</button>
+      </form>
+
+      <div class="note">
+        Для внутренних рамок периметр меньше, поэтому сдвиг автоматически
+        уменьшается по модулю длины контура — изображение не «выворачивается»
+        и не теряет пиксели.
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Как работает вариант 20</h2>
+      <ol class="steps">
+        <li>Изображение мысленно делится на вложенные прямоугольные рамки.</li>
+        <li>Пиксели внешней рамки сдвигаются вдоль неё по часовой стрелке.</li>
+        <li>Затем то же происходит со следующей рамкой и так до центра.</li>
+        <li>Для каждой рамки сдвиг берётся по модулю её периметра.</li>
+      </ol>
+      <div class="note">
+        После обработки вы увидите исходное и новое изображение, а также
+        график распределения цветов исходного изображения по каналам R, G и B.
+      </div>
+    </aside>
+  </div>
+
+  <footer>Лабораторная работа №1 · Flask · вариант 20</footer>
+</div>
+</body>
+</html>
