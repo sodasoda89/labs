@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: web-lab1-kara
+    env: python
+    rootDir: lab1
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+  - type: web
+    name: web-lab2-kara
+    env: python
+    rootDir: lab2
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
